@@ -40,6 +40,12 @@ items:
   - name: Split stacked
     key: '-'
     command: 'splitw -v -c #{pane_current_path}'
+  # Mirrors `bind C` in tmux.conf. Uses `d` because top-level `C` is +Client.
+  # Must be a command, not a macro: macros go through `set -gF command-alias`,
+  # which expands #{...} at config load when there is no pane context.
+  - name: Dev workspace (claude + nvim)
+    key: 'd'
+    command: 'neww -c "#{pane_current_path}" -n "#{b:pane_current_path}" claude ; splitw -h -c "#{pane_current_path}" nvim . ; selectp -L'
   - name: Reload config
     key: r
     macro: reload-config

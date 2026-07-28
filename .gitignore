@@ -1,0 +1,2 @@
+# editor-only symlink to the plugin-owned schema; not portable
+/which-key/config.schema.yaml
